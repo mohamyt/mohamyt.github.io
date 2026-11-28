@@ -1,198 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mohammed Taha - Robotics Enthusiast</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f2">
+  <meta name="description" content="CV and professional profile for Mohammed Taha.">
+  <title>Mohammed Taha</title>
   <style>
-    body {
-      font-family: 'Arial', sans-serif;
-      background-color: #f4f4f4;
-      color: #333;
-      margin: 0;
-      padding: 0;
+    :root { color-scheme: light; --ink: #17251f; --muted: #63736b; --green: #176b4b; --line: #dce5df; --paper: #fff; }
+    * { box-sizing: border-box; }
+    body { position: relative; isolation: isolate; margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 24px; background: #0a110f url("rwave_collage-poster.jpg") center/cover fixed; color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .wave-background { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; background: #0a110f; pointer-events: none; }
+    body::before { content: ""; position: fixed; inset: 0; z-index: 1; background: radial-gradient(ellipse at 50% 0%, rgba(228, 240, 232, .42) 0, rgba(244, 246, 242, .48) 52%); pointer-events: none; }
+    main { position: relative; z-index: 2; width: min(100%, 680px); }
+    .card { padding: 34px; border: 1px solid var(--line); border-radius: 26px; background: color-mix(in srgb, var(--paper) 97%, transparent); box-shadow: 0 18px 55px #20392b12; }
+    .profile { display: flex; align-items: center; gap: 18px; }
+    .profile-info { min-width: 0; flex: 1; }
+    .mark { width: 86px; height: 86px; display: block; object-fit: cover; object-position: center 34%; border-radius: 24px; flex: 0 0 auto; }
+    h1 { margin: 0 0 10px; font-size: clamp(22px, 6vw, 30px); line-height: 1.08; letter-spacing: -.045em; }
+    .sub { margin: 0; color: var(--muted); font-size: 15px; }
+    .links { display: grid; gap: 11px; margin-top: 30px; }
+    .link { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 15px; background: #fff; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 650; transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease; }
+    .link:hover, .link:focus-visible { transform: translateY(-2px); border-color: #9cbba7; box-shadow: 0 8px 20px #20392b10; outline: none; }
+    .arrow { color: var(--green); font-size: 19px; }
+    .foot { margin: 24px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
+    .details { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; line-height: 1.35; }
+    .details a { color: var(--green); text-decoration: none; overflow-wrap: anywhere; }
+    .social-links { display: flex; gap: 14px; }
+    .social-links a { font-weight: 650; }
+    @media (max-width: 420px) { .card { padding: 27px 23px; border-radius: 22px; } .profile { gap: 14px; align-items: flex-start; } .mark { width: 66px; height: 66px; border-radius: 18px; } h1 { font-size: clamp(22px, 7vw, 28px); } .details { font-size: 12px; } }
+    @media (min-width: 681px) {
+      .mark { height: var(--profile-info-height, 131px); width: auto; object-fit: contain; }
     }
-
-    header {
-      background-color: #007bff;
-      color: #fff;
-      text-align: center;
-      padding: 1em 0;
-    }
-
-    section {
-      max-width: 800px;
-      margin: 20px auto;
-      padding: 20px;
-      background-color: #fff;
-      border-radius: 8px;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    }
-
-    h1, h2, h3 {
-      color: #007bff;
-    }
-
-    h1 {
-      margin-bottom: 0.5em;
-    }
-
-    h2 {
-      border-bottom: 2px solid #007bff;
-      padding-bottom: 0.5em;
-    }
-
-    h3 {
-      margin-top: 1.5em;
-    }
-
-    a {
-      color: #007bff;
-      text-decoration: none;
-    }
-
-    ul {
-      list-style-type: none;
-      padding: 0;
-    }
-
-    li {
-      margin-bottom: 0.5em;
-    }
-
-    p {
-      line-height: 1.6;
-    }
-
-    .contact-info {
-      margin-bottom: 1.5em;
-    }
-
-    .project, .activity, .experience {
-      margin-bottom: 2em;
-    }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-    }
-
-    .skills div {
-      flex: 1 1 30%;
-      margin-right: 1em;
-      margin-bottom: 1em;
-    }
-
-    .languages {
-      margin-top: 1.5em;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 2em;
-      padding: 1em 0;
-      background-color: #007bff;
-      color: #fff;
+    body { padding-bottom: 112px; }
+    .wave-controls { position: fixed; z-index: 3; bottom: max(16px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(640px, calc(100% - 32px)); padding: 12px; border: 1px solid #dce5df; border-radius: 18px; background: #f7faf5f5; color: #174b37; box-shadow: 0 4px 24px #0002; }
+    .wave-controls-content { display: grid; grid-template-columns: auto auto minmax(100px, 1fr) minmax(100px, 1fr); align-items: center; gap: 12px; }
+    .wave-controls button { min-height: 44px; padding: 8px 12px; border: 1px solid #becfc4; border-radius: 11px; background: #fff; color: #174b37; font: inherit; font-size: 12px; cursor: pointer; }
+    .wave-controls .wave-controls-toggle { display: none; }
+    .wave-controls label { display: grid; gap: 4px; min-width: 0; font-size: 12px; }
+    .wave-controls input { width: 100%; min-width: 0; min-height: 30px; margin: 0; accent-color: #176b4b; cursor: pointer; }
+    .wave-controls button:focus-visible, .wave-controls input:focus-visible { outline: 2px solid #176b4b; outline-offset: 3px; }
+    @media (max-width: 600px) {
+      body { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 24px 16px max(20px, env(safe-area-inset-bottom)); }
+      .wave-controls { position: relative; left: auto; bottom: auto; transform: none; flex: 0 0 auto; width: min(100%, 360px); padding: 6px 8px; border-radius: 14px; }
+      .wave-controls .wave-controls-toggle { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 36px; padding: 4px 6px; border: 0; border-radius: 8px; background: transparent; font-size: 11px; }
+      .wave-controls-toggle::after { content: '+'; font-size: 18px; line-height: 1; }
+      .wave-controls-toggle[aria-expanded="true"]::after { content: '\2212'; }
+      .wave-controls-content { display: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 10px; padding: 4px 0 2px; }
+      .wave-controls[data-expanded="true"] .wave-controls-content { display: grid; }
+      .wave-controls-content button { min-height: 38px; padding: 6px 8px; border-radius: 9px; font-size: 11px; }
+      .wave-controls label { gap: 2px; font-size: 11px; }
+      .wave-controls input { min-height: 28px; }
     }
   </style>
 </head>
-<body>
-
-  <header>
-    <h1>MOHAMMED TAHA</h1>
-    <p>Erlangen, Germany • +49 152 58561103</p>
-    <p><a href="https://github.com/mgbäUJXt" target="_blank">@github.com/mgbäUJXt</a></p>
-    <p><a href="https://linkedin.com/in/mohammed-taha-899756193" target="_blank">linkedin.com/in/mohammed-taha-899756193</a></p>
-  </header>
-
-  <section>
-    <h2>PROFILE</h2>
-    <p>Robotics enthusiast with a strong background in engineering, programming, and control systems.</p>
-
-    <h2>EDUCATION</h2>
-    <p>FALL 2023 - PRESENT</p>
-    <p>MSC AUTONOMY TECHNOLOGIES, FRIEDRICH-ALEXANDER UNIVERSITÄT (FAU)</p>
-    <p>FALL 2018 - SPRING 2023</p>
-    <p>B.S MECHANICAL ENGINEERING, THE AMERICAN UNIVERSITY IN CAIRO (AUC)</p>
-    <p>Graduated with honors (Cum Laude), specializing in design and mechatronics...</p>
-    <p>FALL 2006 - SPRING 2018</p>
-    <p>INTERNATIONAL GENERAL CERTIFICATE FOR SECONDARY EDUCATION (IGCSE), MAADI NARMER SCHOOL, CAIRO</p>
-    <!-- Add your other education entries -->
-
-    <h2>PROJECTS</h2>
-    <div class="project">
-      <h3>SMART PIPE PIGGING ROBOT, SPRING 2023</h3>
-      <p>Designed and built a pipe excavation robot that traverses along oil and gas pipes as an undergraduate thesis project...</p>
-    </div>
-    <div class="project">
-      <h3>COLOR CLASSIFICATION PICK AND PLACE ROBOT, SPRING 2023</h3>
-      <p>Designed and built a three degree of freedom robot that classified objects in terms of color, and picks and places them into predesignated piles...</p>
-    </div>
-    <div class="project">
-      <h3>SMART CONTROL OF INVERTED PENDULUM, SPRING 2023</h3>
-      <p>Simulated the classic inverted pendulum problem to control it via different automatic control methods...</p>
-    </div>
-    <div class="project">
-      <h3>PIPE FLOW ANALYSIS, FALL 2021</h3>
-      <p>Developed a MATLAB app that finds a pipe floods head loss, or flow rate, or approximate the circular flow diameter...</p>
-    </div>
-    <div class="project">
-      <h3>CYCLIST RIGHT LEG STRESS ANALYSIS, FALL 2020</h3>
-      <p>Analyzed a model of a typical cyclist's right leg to plot each joint's stress throughout the cycle...</p>
-    </div>
-    <!-- Add your other project entries -->
-
-    <h2>EXTRA-CURRICULAR ACTIVITIES</h2>
-    <div class="activity">
-      <h3>BB-8 ROBOT DESIGN AND IMPLEMENTATION</h3>
-      <p>AUC ROBOTICS CLUB, EGYPT, FALL - SPRING 2023</p>
-      <p>Collaborated with a team of 12 people at the American University in Cairo to mimic the famous Star Wars' spherical droid...</p>
-    </div>
-    <div class="activity">
-      <h3>BASEF PROJECT/DAAD SUMMER SCHOOL</h3>
-      <p>UNIVERSITY OF COLOGNE, GERMANY, AUGUST - SEPTEMBER 2022</p>
-      <p>Nominated by my professor to attend a series of lectures hosted by the University in Germany...</p>
-    </div>
-    <!-- Add your other activity entries -->
-
-    <h2>WORK EXPERIENCE</h2>
-    <div class="experience">
-      <h3>DESIGN ENGINEERING INTERN</h3>
-      <p>Hi-Tek Engineering, Egypt, January - February 2023.</p>
-      <p>Helped enhance PLC control system for a production line machine filler machine...</p>
-    </div>
-    <div class="experience">
-      <h3>QUALITY CONTROL ENGINEERING INTERN</h3>
-      <p>ASGC, MEP Construction Department, Egypt, July - August 2022.</p>
-      <p>Revised the quality of work of the mechanical aspect of the construction of villas in the Celestia Heights residential project...</p>
-    </div>
-    <!-- Add your other experience entries -->
-
-    <h2>SKILLS</h2>
-    <div class="skills">
-      <div>
-        <h3>Computer Skills</h3>
-        <p>Languages: C++, MATLAB & SIMULINK, Python, ROS</p>
-        <p>Electronics & Simulation: Arduino, Blender, FLUIDSIM, PLC ladder programming, Proteus</p>
-        <p>Computer Aided Design: ADAMS, ANSYS, CATIA, SolidWorks</p>
+<body>  <canvas id="retinal-waves" class="wave-background" aria-hidden="true"></canvas>
+  <main>
+    <section class="card" aria-labelledby="name">
+      <div class="profile">
+        <img class="mark" src="head.jpeg" alt="Portrait of Mohammed Taha">
+        <div class="profile-info">
+          <h1 id="name">Mohammed Taha</h1>
+          <ul class="details" aria-label="Contact information">
+            <li>Erlangen, Bavaria, Germany</li>
+            <li><a href="tel:+4915222396565">+4915222396565</a></li>
+            <li><a href="mailto:moyestmh@gmail.com">moyestmh@gmail.com</a></li>
+            <li class="social-links"><a href="https://linkedin.com/in/mohammed-taha-899756193" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/mohamyt" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h3>Languages</h3>
-        <p>Arabic (Native)</p>
-        <p>English (CEFR Level)</p>
-        <p>French (Basic)</p>
-        <p>German (Beginner)</p>
-      </div>
+      <nav class="links" aria-label="Profile links">
+        <a class="link" href="CV.pdf" target="_blank" rel="noopener" data-track="Résumé"><span>Résumé</span><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link" href="Publication.pdf" target="_blank" rel="noopener" data-track="Publication"><span>Publication: Learning Optical Flow from Retinal Waves</span><span class="arrow" aria-hidden="true">↗</span></a>
+      </nav>
+
+    </section>
+  </main>
+  <script>
+    const profile = document.querySelector('.profile');
+    const profileInfo = document.querySelector('.profile-info');
+    const syncPortraitHeight = () => {
+      profile.style.setProperty('--profile-info-height', `${profileInfo.getBoundingClientRect().height}px`);
+    };
+    new ResizeObserver(syncPortraitHeight).observe(profileInfo);
+    syncPortraitHeight();
+  </script>
+  <aside class="wave-controls" aria-label="Background animation controls" data-expanded="false">
+    <button id="wave-controls-toggle" class="wave-controls-toggle" type="button" aria-expanded="false" aria-controls="wave-controls-content">Background controls</button>
+    <div id="wave-controls-content" class="wave-controls-content">
+    <button id="wave-pause" type="button" aria-pressed="false">Pause background</button>
+    <button id="wave-reset" type="button">New pattern</button>
+    <label for="wave-speed"><span>Speed</span><input id="wave-speed" type="range" min="0.05" max="1" step="0.01" value="0.37" aria-label="Animation speed" aria-valuetext="37 percent"></label>
+    <label for="wave-scale"><span>Wave size</span><input id="wave-scale" type="range" min="2" max="8" step="0.1" value="5" aria-label="Wave size"></label>
     </div>
-
-    <h2>REFERENCES</h2>
-    <p>References available upon request.</p>
-
-  </section>
-
-  <footer>
-    <p>&copy; 2023 Mohammed Taha. All rights reserved.</p>
-  </footer>
-
+  </aside>
+  <script>
+    (() => {
+      const panel = document.querySelector('.wave-controls');
+      const toggle = document.querySelector('#wave-controls-toggle');
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(expanded));
+        panel.dataset.expanded = String(expanded);
+      });
+    })();
+  </script>
+  <script src="retinal-background-v5.js"></script>
 </body>
 </html>

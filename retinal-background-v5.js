@@ -1,0 +1,41 @@
+/* Browser controller for the Godfrey-Swindale inspired visual simulation. */
+(()=>{
+ 'use strict';
+ const canvas=document.querySelector('#retinal-waves'),ctx=canvas.getContext('2d',{alpha:false});
+
+ let paused=false,speed=.37,scale=5,worker=null,resizeTimer,hasFrame=false;
+ function status(text){}
+ function sync(){
+  const button=document.querySelector('#wave-pause');button.textContent=paused?'Play background':'Pause background';button.setAttribute('aria-pressed',String(paused));
+  status(paused?'Retinal bursts · paused':'Retinal bursts · running');
+  worker?.postMessage({type:'pause',value:paused||document.hidden});
+ }
+ function reset(){
+  worker?.terminate();hasFrame=false;
+  const spacing=Math.max(scale,Math.sqrt(innerWidth*innerHeight/70000));
+  const width=Math.max(64,Math.ceil(innerWidth/spacing))+32,height=Math.max(64,Math.ceil(innerHeight/spacing))+32;
+  canvas.width=Math.min(innerWidth*devicePixelRatio,2560);canvas.height=Math.min(innerHeight*devicePixelRatio,1600);
+  status('Retinal bursts · preparing tissue');
+  try{worker=new Worker('retinal-worker-speed-v2.js');}catch(e){canvas.style.visibility='hidden';return;}
+  worker.onerror=()=>{worker?.terminate();canvas.style.visibility='hidden';};
+  worker.onmessage=({data})=>{
+   if(data.type!=='frame')return;
+   if(hasFrame&&(paused||document.hidden)){data.bitmap.close();return;}
+   hasFrame=true;
+   ctx.imageSmoothingEnabled=false;
+   ctx.drawImage(data.bitmap,32,32,(data.width-32)*2,(data.height-32)*2,0,0,canvas.width,canvas.height);data.bitmap.close();
+   status(paused?'Retinal bursts · paused':'Retinal bursts · running');
+   // Small diagnostics for validating initiation and ongoing activity.
+   canvas.dataset.modelTime=data.time.toFixed(2);canvas.dataset.fired=String(data.fired);
+  };
+  worker.postMessage({type:'init',width,height,seed:crypto.getRandomValues(new Uint32Array(1))[0]||1,paused:paused||document.hidden,speed});
+  document.querySelector('#wave-pause').textContent=paused?'Play background':'Pause background';
+ }
+ document.querySelector('#wave-pause').addEventListener('click',()=>{paused=!paused;sync();});
+ document.querySelector('#wave-reset')?.addEventListener('click',reset);
+ document.querySelector('#wave-speed')?.addEventListener('input',e=>{speed=Number(e.target.value);const percent=Math.round(speed*100);e.target.setAttribute('aria-valuetext',percent+' percent');worker?.postMessage({type:'speed',value:speed});});
+ document.querySelector('#wave-scale')?.addEventListener('input',e=>{scale=Number(e.target.value);clearTimeout(resizeTimer);resizeTimer=setTimeout(reset,180);});
+ addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(reset,220);});
+ document.addEventListener('visibilitychange',sync);
+ reset();
+})();
