@@ -52,6 +52,31 @@
       .wave-controls label { gap: 2px; font-size: 11px; }
       .wave-controls input { min-height: 28px; }
     }
+    .wave-controls { display: flex; align-items: center; gap: 10px; }
+    .wave-controls-toolbar { display: contents; }
+    .wave-controls-content { flex: 1; }
+    .wave-controls #wave-immerse { white-space: nowrap; }
+    @media (max-width: 600px) {
+      .wave-controls { display: block; }
+      .wave-controls-toolbar { display: flex; align-items: center; gap: 8px; }
+      .wave-controls .wave-controls-toggle { flex: 1; width: auto; }
+      .wave-controls #wave-immerse { min-height: 34px; padding: 5px 9px; font-size: 11px; }
+    }
+    body.immersive { padding: 0; gap: 0; overflow: hidden; min-height: 100dvh; }
+    body.immersive::before { opacity: 0; }
+    body.immersive main, main[hidden] { display: none; }
+    body.immersive .wave-controls { position: fixed; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: block; width: min(360px, calc(100% - 24px)); padding: 5px 7px; border: 1px solid #ffffff30; border-radius: 12px; background: #101914d9; color: #eef5ef; box-shadow: none; }
+    body.immersive .wave-controls-toolbar { display: flex; align-items: center; gap: 6px; }
+    body.immersive .wave-controls .wave-controls-toggle { display: flex; justify-content: space-between; align-items: center; flex: 1; width: auto; border: 0; background: transparent; padding: 4px 6px; }
+    body.immersive .wave-controls button, body.immersive .wave-controls #wave-immerse { min-height: 32px; padding: 4px 8px; border-radius: 8px; border-color: #ffffff40; background: #ffffff12; color: #eef5ef; font-size: 10px; }
+    body.immersive .wave-controls-toggle::after { content: '+'; font-size: 16px; }
+    body.immersive .wave-controls-toggle[aria-expanded="true"]::after { content: '\2212'; }
+    body.immersive .wave-controls-content { display: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5px 10px; padding: 6px 0 2px; }
+    body.immersive .wave-controls[data-expanded="true"] .wave-controls-content { display: grid; }
+    body.immersive .wave-controls label { font-size: 10px; gap: 0; }
+    body.immersive .wave-controls input { min-height: 26px; accent-color: #b7d8c2; }
+    body.immersive .wave-controls button:focus-visible, body.immersive .wave-controls input:focus-visible { outline-color: #b7d8c2; }
+    body.immersive .wave-background { pointer-events: auto; cursor: crosshair; touch-action: manipulation; }
   </style>
 </head>
 <body>  <canvas id="retinal-waves" class="wave-background" aria-hidden="true"></canvas>
@@ -86,7 +111,10 @@
     syncPortraitHeight();
   </script>
   <aside class="wave-controls" aria-label="Background animation controls" data-expanded="false">
+    <div class="wave-controls-toolbar">
     <button id="wave-controls-toggle" class="wave-controls-toggle" type="button" aria-expanded="false" aria-controls="wave-controls-content">Background controls</button>
+    <button id="wave-immerse" type="button" aria-pressed="false" title="Immerse in the retinal waves">Immerse</button>
+    </div>
     <div id="wave-controls-content" class="wave-controls-content">
     <button id="wave-pause" type="button" aria-pressed="false">Pause background</button>
     <button id="wave-reset" type="button">New pattern</button>
@@ -98,13 +126,40 @@
     (() => {
       const panel = document.querySelector('.wave-controls');
       const toggle = document.querySelector('#wave-controls-toggle');
-      toggle.addEventListener('click', () => {
-        const expanded = toggle.getAttribute('aria-expanded') !== 'true';
+      const immerse = document.querySelector('#wave-immerse');
+      const profilePanel = document.querySelector('main');
+      let previousExpanded = false;
+      let previousScroll = 0;
+      function expandControls(expanded) {
         toggle.setAttribute('aria-expanded', String(expanded));
         panel.dataset.expanded = String(expanded);
+      }
+      function setImmersive(active) {
+        if (active) {
+          previousExpanded = panel.dataset.expanded === 'true';
+          previousScroll = scrollY;
+        }
+        document.body.classList.toggle('immersive', active);
+        profilePanel.hidden = active;
+        immerse.setAttribute('aria-pressed', String(active));
+        immerse.textContent = active ? 'Back to profile' : 'Immerse';
+        immerse.title = active ? 'Return to your profile (Esc)' : 'Immerse in the retinal waves';
+        toggle.firstChild.textContent = active ? 'Wave controls' : 'Background controls';
+        expandControls(active ? false : previousExpanded);
+        if (active) window.scrollTo(0, 0);
+        else requestAnimationFrame(() => window.scrollTo(0, previousScroll));
+        immerse.focus({preventScroll: true});
+      }
+      toggle.addEventListener('click', () => expandControls(panel.dataset.expanded !== 'true'));
+      immerse.addEventListener('click', () => setImmersive(!document.body.classList.contains('immersive')));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && document.body.classList.contains('immersive')) {
+          event.preventDefault();
+          setImmersive(false);
+        }
       });
     })();
   </script>
-  <script src="retinal-background-v5.js"></script>
+  <script src="retinal-background-responsive-v7.js"></script>
 </body>
 </html>
