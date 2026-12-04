@@ -85,6 +85,26 @@
     .wave-credit a { color: inherit; text-underline-offset: 2px; }
     .wave-credit a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     body.immersive .wave-credit { border-color: #ffffff30; color: #cad6cc; }
+    body:not(.immersive) .wave-controls #wave-immerse { display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 0 0 auto; min-height: 44px; padding: 11px 14px; border: 1px solid #145b41; border-radius: 13px; background: linear-gradient(135deg, #0f533d, #1b7655); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .01em; box-shadow: 0 4px 14px #174b3733, inset 0 1px 0 #ffffff20; transition: transform .18s ease, box-shadow .18s ease; }
+    .immerse-icon { width: 18px; height: 18px; flex: 0 0 auto; }
+    .immerse-arrow { width: 12px; height: 12px; flex: 0 0 auto; opacity: .8; }
+    body:not(.immersive) .wave-controls #wave-immerse:focus-visible { outline: 2px solid #176b4b; outline-offset: 4px; box-shadow: 0 5px 20px #174b3740; }
+    body:not(.immersive) .wave-controls #wave-immerse:active { transform: translateY(1px); box-shadow: 0 2px 6px #174b3726; }
+    body.immersive .immerse-icon, body.immersive .immerse-arrow { display: none; }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      body:not(.immersive) .wave-controls #wave-immerse:hover { transform: translateY(-2px); box-shadow: 0 7px 20px #174b374d, inset 0 1px 0 #ffffff30; }
+    }
+    @media (max-width: 600px) {
+      body:not(.immersive) .wave-controls #wave-immerse { min-height: 42px; padding: 9px 10px; gap: 6px; border-radius: 11px; font-size: 11px; }
+      .immerse-icon { width: 16px; height: 16px; }
+      .immerse-arrow { width: 11px; height: 11px; }
+    }
+    @media (min-width: 761px) { body:not(.immersive) .wave-controls { width: min(720px, calc(100% - 32px)); } }
+    @media (min-width: 601px) and (max-width: 760px) {
+      body:not(.immersive) { padding-bottom: 190px; }
+      body:not(.immersive) .wave-controls-content { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) { body:not(.immersive) .wave-controls #wave-immerse { transition: none; } }
   </style>
 </head>
 <body>  <canvas id="retinal-waves" class="wave-background" aria-hidden="true"></canvas>
@@ -121,7 +141,7 @@
   <aside class="wave-controls" aria-label="Background animation controls" data-expanded="false">
     <div class="wave-controls-toolbar">
     <button id="wave-controls-toggle" class="wave-controls-toggle" type="button" aria-expanded="false" aria-controls="wave-controls-content">Background controls</button>
-    <button id="wave-immerse" type="button" aria-pressed="false" title="Immerse in the retinal waves">Immerse</button>
+    <button id="wave-immerse" type="button" aria-pressed="false" aria-label="Explore the retinal waves" title="Hide the profile and tap anywhere to create retinal waves"><svg class="immerse-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 5c2.5-2.8 5-2.8 8 0s5.5 2.8 8 0M2 10c2.5-2.8 5-2.8 8 0s5.5 2.8 8 0M2 15c2.5-2.8 5-2.8 8 0s5.5 2.8 8 0"/></svg><span class="immerse-label">Explore the waves</span><svg class="immerse-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h8M7 3l3 3-3 3"/></svg></button>
     </div>
     <div id="wave-controls-content" class="wave-controls-content">
     <button id="wave-pause" type="button" aria-pressed="false">Pause background</button>
@@ -153,8 +173,9 @@
         document.dispatchEvent(new CustomEvent('immersivechange', {detail: {active}}));
         profilePanel.hidden = active;
         immerse.setAttribute('aria-pressed', String(active));
-        immerse.textContent = active ? 'Back to profile' : 'Immerse';
-        immerse.title = active ? 'Return to your profile (Esc)' : 'Immerse in the retinal waves';
+        immerse.querySelector('.immerse-label').textContent = active ? 'Back to profile' : 'Explore the waves';
+        immerse.setAttribute('aria-label', active ? 'Back to profile' : 'Explore the retinal waves');
+        immerse.title = active ? 'Return to your profile (Esc)' : 'Hide the profile and tap anywhere to create retinal waves';
         toggle.firstChild.textContent = active ? 'Wave controls' : 'Background controls';
         expandControls(active ? false : previousExpanded);
         if (active) window.scrollTo(0, 0);
