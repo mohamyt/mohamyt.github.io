@@ -18,4 +18,4 @@ A linked author credit appears in the expanded background controls, and the simu
 
 In **Retinal waves demo → Wave controls → Optical flow**, a coarse-to-fine Lucas–Kanade estimator visualizes apparent motion between activity frames. Hue shows direction, stronger color indicates faster motion, and white indicates no estimated flow. This is an image-based estimate, not simulation ground truth or an additional result from the Godfrey–Swindale model.
 
-The flow grid adapts to calculation time, with higher detail on capable devices. The legend can be dismissed with its × button for the remainder of the page visit. The default background remains the original black-and-white waves.
+The flow grid adapts to calculation time, with higher detail on capable devices.
