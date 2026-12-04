@@ -81,6 +81,10 @@
     .wave-controls .wave-random-option { display: none; }
     body.immersive .wave-controls .wave-random-option { display: flex; grid-column: 1 / -1; align-items: center; gap: 7px; min-height: 28px; cursor: pointer; }
     body.immersive .wave-controls .wave-random-option input { width: 15px; height: 15px; min-height: 0; flex: 0 0 15px; margin: 0; }
+    .wave-credit { grid-column: 1 / -1; margin: 0; padding-top: 6px; border-top: 1px solid #dce5df; color: #63736b; font-size: 10px; line-height: 1.4; }
+    .wave-credit a { color: inherit; text-underline-offset: 2px; }
+    .wave-credit a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    body.immersive .wave-credit { border-color: #ffffff30; color: #cad6cc; }
   </style>
 </head>
 <body>  <canvas id="retinal-waves" class="wave-background" aria-hidden="true"></canvas>
@@ -125,6 +129,7 @@
     <label class="wave-random-option" for="wave-random"><input id="wave-random" type="checkbox" checked><span>Random activations</span></label>
     <label for="wave-speed"><span>Speed</span><input id="wave-speed" type="range" min="0.05" max="1" step="0.01" value="0.37" aria-label="Animation speed" aria-valuetext="37 percent"></label>
     <label for="wave-scale"><span>Wave size</span><input id="wave-scale" type="range" min="2" max="8" step="0.1" value="5" aria-label="Wave size"></label>
+    <p class="wave-credit">Retinal-wave visualization inspired by <a href="https://doi.org/10.1371/journal.pcbi.0030245" target="_blank" rel="noopener noreferrer" title="Retinal Wave Behavior through Activity-Dependent Refractory Periods">Godfrey &amp; Swindale (2007)</a>.</p>
     </div>
   </aside>
   <script>
